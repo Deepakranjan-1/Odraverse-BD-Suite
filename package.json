@@ -1,0 +1,19 @@
+{
+  "name": "odraverse-bd-suite",
+  "version": "1.0.0",
+  "description": "Quotation & Invoice Generation Suite for Odraverse Media & Tech LLP",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "odraverse",
+    "quotation",
+    "invoice",
+    "sales",
+    "pdf"
+  ],
+  "author": "Odraverse Team",
+  "license": "ISC"
+}

@@ -1,0 +1,77 @@
+/**
+ * Odraverse BD Suite - Responsive Styles
+ */
+
+@media (max-width: 1024px) {
+  .workbench-layout {
+    flex-direction: column;
+    height: auto;
+    overflow-y: auto;
+  }
+
+  .builder-pane {
+    width: 100%;
+    min-width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-right: none;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .preview-pane {
+    width: 100%;
+    min-height: 800px;
+  }
+}
+
+@media (max-width: 768px) {
+  .app-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    transform: translateX(-100%);
+    box-shadow: 10px 0 30px rgba(0,0,0,0.8);
+  }
+
+  .app-sidebar.open {
+    transform: translateX(0);
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+
+  .form-grid-2,
+  .form-grid-3,
+  .signatories-selector-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .doc-meta-section {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .doc-meta-right {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .doc-signatures-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .data-view-container {
+    padding: 16px;
+  }
+
+  .search-filter-bar {
+    flex-direction: column;
+  }
+
+  .topbar-actions .btn-text-hide {
+    display: none;
+  }
+}

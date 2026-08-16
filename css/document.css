@@ -1,0 +1,597 @@
+/**
+ * Odraverse BD Suite - Exact Document Stylesheet
+ * 100% Faithful reproduction of the Odraverse Quotation & Invoice Template
+ */
+
+/* Standard A4 Page Dimensions */
+:root {
+  --doc-gold: #FFDE38;
+  --doc-gold-dark: #E5A800;
+  --doc-accent-yellow: #FFCF25;
+  --doc-black: #000000;
+  --doc-text-dark: #111827;
+  --doc-text-muted: #4B5563;
+  --doc-border: #000000;
+  --doc-table-border: #1F2937;
+  --doc-terms-bg: #FEF9C3;
+  --doc-terms-border: #000000;
+}
+
+/* Container for A4 Paper Preview */
+.a4-document-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 1.5rem 0;
+  overflow-x: auto;
+}
+
+.a4-sheet {
+  width: 210mm;
+  min-height: 297mm;
+  background-color: #FFFFFF;
+  color: #000000;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(0,0,0,0.3);
+  margin: 0 auto;
+  padding: 12mm 14mm 10mm 14mm;
+  box-sizing: border-box;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transform-origin: top center;
+  transition: transform 0.2s ease;
+}
+
+/* ========================================================
+   1. TOP BRAND HEADER
+   ======================================================== */
+.doc-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-bottom: 2px solid var(--doc-accent-yellow);
+  padding-bottom: 5px;
+  margin-bottom: 12px;
+}
+
+.doc-top-left {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.doc-brand-name {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  color: #000000;
+}
+
+.doc-brand-tagline {
+  font-size: 11px;
+  font-weight: 600;
+  color: #374151;
+  letter-spacing: 0.3px;
+}
+
+.doc-top-right {
+  font-size: 11px;
+  font-weight: 600;
+  color: #374151;
+}
+
+/* ========================================================
+   2. HERO BADGE & LOGO ROW
+   ======================================================== */
+.doc-hero-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.doc-title-pill {
+  background-color: #000000;
+  color: #FFFFFF;
+  padding: 8px 32px 8px 24px;
+  clip-path: polygon(0% 0%, 94% 0%, 100% 100%, 0% 100%);
+  display: inline-flex;
+  align-items: center;
+}
+
+.doc-title-pill h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #FFFFFF;
+}
+
+.doc-title-pill.invoice-pill {
+  background-color: #000000;
+}
+
+.doc-logo-badge {
+  width: 220px;
+  height: 62px;
+  background-color: #000000;
+  border-radius: 12px;
+  padding: 4px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.doc-logo-badge img,
+.doc-logo-badge svg {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+/* ========================================================
+   3. METADATA DETAILS (FROM & TO)
+   ======================================================== */
+.doc-meta-section {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 20px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #111827;
+  margin-bottom: 16px;
+}
+
+.doc-meta-left {
+  display: flex;
+  flex-direction: column;
+}
+
+.doc-meta-item {
+  margin-bottom: 2px;
+}
+
+.doc-meta-item strong {
+  color: #000000;
+  font-weight: 700;
+}
+
+.doc-meta-from {
+  margin-top: 6px;
+}
+
+.doc-meta-from-title,
+.doc-meta-to-title {
+  font-weight: 700;
+  color: #000000;
+  margin-bottom: 2px;
+}
+
+.doc-meta-company {
+  font-weight: 700;
+  font-size: 12.5px;
+  color: #000000;
+}
+
+.doc-meta-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+}
+
+.doc-meta-right-content {
+  width: 100%;
+}
+
+.doc-meta-right .doc-meta-to-title {
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.doc-meta-right .doc-client-company {
+  font-size: 13px;
+  font-weight: 700;
+  color: #000000;
+}
+
+.doc-meta-right .doc-client-name {
+  font-weight: 600;
+  color: #1F2937;
+}
+
+/* Status Badge for Invoices */
+.doc-status-badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-top: 4px;
+}
+
+.doc-status-badge.paid {
+  background-color: #DCFCE7;
+  color: #166534;
+  border: 1px solid #86EFAC;
+}
+
+.doc-status-badge.pending {
+  background-color: #FEF3C7;
+  color: #92400E;
+  border: 1px solid #FCD34D;
+}
+
+.doc-status-badge.accepted {
+  background-color: #E0E7FF;
+  color: #3730A3;
+  border: 1px solid #A5B4FC;
+}
+
+/* ========================================================
+   4. SECTION HEADER & ITEMIZED TABLE
+   ======================================================== */
+.doc-section-heading {
+  text-align: center;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #000000;
+  text-transform: uppercase;
+  margin: 10px 0 8px 0;
+}
+
+.doc-table-container {
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.doc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11.5px;
+}
+
+.doc-table th {
+  background-color: #000000;
+  color: #FFFFFF;
+  padding: 7px 10px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  text-align: left;
+  border: 1px solid #000000;
+}
+
+.doc-table th.col-sno {
+  width: 55px;
+  text-align: center;
+}
+
+.doc-table th.col-desc {
+  width: auto;
+}
+
+.doc-table th.col-price {
+  width: 140px;
+  text-align: right;
+}
+
+.doc-table td {
+  padding: 6.5px 10px;
+  border: 1px solid #000000;
+  color: #111827;
+  vertical-align: middle;
+}
+
+.doc-table td.col-sno {
+  text-align: center;
+  font-weight: 600;
+}
+
+.doc-table td.col-desc {
+  font-weight: 500;
+}
+
+.doc-table td.col-price {
+  text-align: right;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Invoice Calculations Box */
+.doc-invoice-totals {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: -1px;
+  margin-bottom: 14px;
+}
+
+.doc-totals-table {
+  width: 260px;
+  border-collapse: collapse;
+  font-size: 11.5px;
+}
+
+.doc-totals-table td {
+  padding: 5px 10px;
+  border: 1px solid #000000;
+}
+
+.doc-totals-table td.total-label {
+  font-weight: 600;
+  color: #374151;
+  background-color: #F9FAFB;
+}
+
+.doc-totals-table td.total-val {
+  text-align: right;
+  font-weight: 700;
+  color: #000000;
+}
+
+.doc-totals-table tr.grand-total td {
+  background-color: #000000;
+  color: #FFFFFF;
+  font-weight: 800;
+}
+
+.doc-totals-table tr.grand-total td.total-label {
+  background-color: #000000;
+  color: #FFFFFF;
+}
+
+/* Bank Details Box (Invoice Specific) */
+.doc-bank-box {
+  background-color: #F8FAFC;
+  border: 1px solid #CBD5E1;
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 11px;
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.doc-bank-info h4 {
+  margin: 0 0 4px 0;
+  font-size: 11px;
+  font-weight: 700;
+  color: #0F172A;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.doc-bank-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 3px 16px;
+  color: #334155;
+}
+
+.doc-bank-grid strong {
+  color: #0F172A;
+}
+
+/* ========================================================
+   5. TERMS AND CONDITIONS
+   ======================================================== */
+.doc-terms-wrapper {
+  margin-bottom: 18px;
+}
+
+.doc-terms-header {
+  margin-bottom: 6px;
+}
+
+.doc-terms-pill {
+  background-color: #000000;
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 14px;
+  border-radius: 12px;
+  display: inline-block;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.doc-terms-box {
+  background-color: #FEF9C3;
+  border: 1.5px solid #000000;
+  border-radius: 4px;
+  padding: 8px 12px 8px 24px;
+  font-size: 10.5px;
+  line-height: 1.45;
+  color: #1F2937;
+}
+
+.doc-terms-box ul {
+  margin: 0;
+  padding-left: 0;
+  list-style-type: disc;
+}
+
+.doc-terms-box li {
+  margin-bottom: 2.5px;
+  padding-left: 2px;
+}
+
+.doc-terms-box li:last-child {
+  margin-bottom: 0;
+}
+
+/* ========================================================
+   6. THREE CO-FOUNDER SIGNATURES
+   ======================================================== */
+.doc-signatures-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: auto;
+  padding-top: 10px;
+  margin-bottom: 14px;
+}
+
+.doc-signature-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.doc-sig-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: #000000;
+  margin-bottom: 2px;
+}
+
+.doc-sig-canvas-box {
+  height: 52px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.doc-sig-canvas-box img,
+.doc-sig-canvas-box svg {
+  max-height: 48px;
+  max-width: 170px;
+  object-fit: contain;
+}
+
+.doc-sig-script-text {
+  font-family: 'Caveat', 'Great Vibes', 'Dancing Script', cursive;
+  font-size: 26px;
+  color: #0F172A;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.doc-sig-line {
+  width: 85%;
+  height: 1px;
+  background-color: #64748B;
+  margin: 4px 0 5px 0;
+}
+
+.doc-sig-name {
+  font-size: 11px;
+  font-weight: 700;
+  color: #000000;
+  margin-bottom: 1px;
+}
+
+.doc-sig-designation {
+  font-size: 9.5px;
+  color: #374151;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+/* ========================================================
+   7. DOCUMENT BOTTOM FOOTER
+   ======================================================== */
+.doc-footer-bar {
+  border-top: 2px solid var(--doc-accent-yellow);
+  padding-top: 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 9.5px;
+  font-weight: 600;
+  color: #374151;
+}
+
+.doc-footer-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* ========================================================
+   PRINT STYLES (@media print)
+   ======================================================== */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Hide app navigation, sidebar, controls, buttons */
+  .app-sidebar,
+  .app-header,
+  .builder-pane,
+  .doc-action-bar,
+  .toast-container,
+  .modal-overlay,
+  .no-print {
+    display: none !important;
+  }
+
+  .app-main-content {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    background: transparent !important;
+  }
+
+  .preview-pane {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  .a4-document-wrapper {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .a4-sheet {
+    width: 210mm !important;
+    height: 297mm !important;
+    min-height: 297mm !important;
+    max-height: 297mm !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    padding: 12mm 14mm 10mm 14mm !important;
+    page-break-after: avoid !important;
+    page-break-inside: avoid !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .doc-title-pill,
+  .doc-logo-badge,
+  .doc-table th,
+  .doc-terms-pill {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .doc-terms-box {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    background-color: #FEF9C3 !important;
+  }
+}
